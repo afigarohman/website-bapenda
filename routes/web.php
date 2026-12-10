@@ -19,8 +19,8 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['au
 Route::middleware('auth')->group(function () {
     Route::post('/admin/masa-pajak/generate', [DashboardController::class, 'generateMasaPajak'])->name('admin.masa-pajak.generate');
     Route::post('/admin/notifikasi/kirim-demo', [DashboardController::class, 'kirimNotifikasiDemo'])->name('admin.notifikasi.kirim-demo');
-    Route::get('/admin/bukti/{bukti}/file', [VerifikasiController::class, 'lihatFile'])->name('admin.bukti.file');
-    Route::post('/admin/bukti/{bukti}/verifikasi', [VerifikasiController::class, 'verifikasi'])->name('admin.bukti.verifikasi');
+    Route::post('/admin/bukti/{bukti}/tolak', [VerifikasiController::class, 'tolak'])->name('admin.bukti.tolak');
+    Route::get('/admin/notifikasi-log', [NotifikasiLogController::class, 'index'])->name('admin.notifikasi.index');
     Route::get('/admin/wa-template', [WaTemplateController::class, 'index'])->name('admin.wa-template.index');
     Route::put('/admin/wa-template/{waTemplate}', [WaTemplateController::class, 'update'])->name('admin.wa-template.update');
     Route::post('/admin/wa-template/{waTemplate}/reset', [WaTemplateController::class, 'reset'])->name('admin.wa-template.reset');
