@@ -16,7 +16,7 @@
         <aside id="sidebar" class="w-64 bg-[#FAF0F3] text-[#4A2E38] flex-shrink-0 flex flex-col fixed md:static inset-y-0 left-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 border-r border-[#EFE0E5]">
             <div class="p-4 border-b border-[#EFE0E5] flex items-center justify-between">
                 <div>
-                    <div class="font-bold text-white">SI-PINTAR PBJT</div>
+                    <div class="font-bold text-[#4A2E38]">SI-PINTAR PBJT</div>
                     <div class="text-xs text-[#8C6875]">Bapenda Kota Madiun</div>
                 </div>
                 <button class="md:hidden text-[#8C6875]" onclick="toggleSidebar()">✕</button>
