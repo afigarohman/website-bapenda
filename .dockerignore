@@ -4,3 +4,4 @@ vendor
 .git
 storage/logs/*
 *.md
+public/hot
