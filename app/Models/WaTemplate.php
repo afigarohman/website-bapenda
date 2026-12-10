@@ -9,7 +9,7 @@ class WaTemplate extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['key', 'name', 'content', 'default_content', 'description'];
+    protected $fillable = ['key', 'name', 'content', 'default_content', 'description', 'image_data', 'image_mime', 'image_name', 'content_html'];
 
     public static function defaults(): array
     {

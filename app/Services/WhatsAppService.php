@@ -43,18 +43,33 @@ class WhatsAppService
         $statusKirim = 'simulasi';
         $responseApi = null;
 
+        $templateKeyMap = [
+            'pengingat_bayar' => 'pengingat_bayar',
+            'pengingat_lapor' => 'pengingat_lapor',
+            'verifikasi_diterima' => 'terverifikasi',
+            'verifikasi_ditolak' => 'ditolak',
+        ];
+        $template = null;
+        if (isset($templateKeyMap[$jenis])) {
+            $template = \App\Models\WaTemplate::getOrCreateDefault($templateKeyMap[$jenis]);
+        }
+
         if (empty($token)) {
             $statusKirim = 'simulasi';
             $responseApi = 'FONNTE_TOKEN belum diisi (mode simulasi)';
         } else {
             try {
+                $payload = [
+                    'target' => $wp->no_wa,
+                    'message' => $pesan,
+                ];
+                if ($template && !empty($template->image_data)) {
+                    $payload['url'] = route('wa-template.media', $template->key);
+                }
                 $response = Http::withHeaders(['Authorization' => $token])
                     ->timeout(15)
                     ->when(app()->isLocal(), fn ($http) => $http->withoutVerifying())
-                    ->post('https://api.fonnte.com/send', [
-                        'target' => $wp->no_wa,
-                        'message' => $pesan,
-                    ]);
+                    ->post('https://api.fonnte.com/send', $payload);
                 $body = $response->body();
                 $json = $response->json();
                 $success = $response->successful() && (isset($json['status']) ? $json['status'] === true : false);

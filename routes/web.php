@@ -34,7 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/konfirmasi/{token}', [KonfirmasiController::class, 'show'])->name('konfirmasi.show');
+Route::get('/wa-template-media/{key}', [WaTemplateController::class, 'media'])->name('wa-template.media');
 Route::post('/konfirmasi/{token}', [KonfirmasiController::class, 'store'])->name('konfirmasi.store');
 
 require __DIR__.'/auth.php';
