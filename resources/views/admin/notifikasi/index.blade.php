@@ -26,7 +26,7 @@
                                 <td class="p-2">
                                     <span class="px-2 py-1 rounded text-xs {{ $log->status_kirim=='berhasil'?'bg-green-100 text-green-800':($log->status_kirim=='simulasi'?'bg-yellow-100 text-yellow-800':'bg-red-100 text-red-800') }}">{{ $log->status_kirim }}</span>
                                 </td>
-                                <td class="p-2"><details><summary>Lihat</summary><pre class="whitespace-pre-wrap text-xs">{{ $log->pesan }}</pre></details></td>
+                                <td class="p-2"><details><summary>Lihat</summary><pre class="whitespace-pre-wrap text-xs">{{ $log->pesan }}</pre>@if($log->response_api)<div class="mt-2 text-xs {{ $log->status_kirim=='gagal' ? 'text-rose-700 bg-rose-50 p-2 rounded' : 'text-slate-600' }}">Respons Fonnte: {{ $log->response_api }}</div>@endif</details></td>
                             </tr>
                         @endforeach
                     </tbody>

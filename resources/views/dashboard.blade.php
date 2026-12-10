@@ -5,9 +5,7 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            @if (session('success'))
-                <div class="bg-green-100 text-green-800 p-3 rounded">{{ session('success') }}</div>
-            @endif
+
 
             <!-- Filter & Generate & Demo -->
             <div class="bg-white shadow rounded p-4 flex flex-wrap gap-4 items-end">

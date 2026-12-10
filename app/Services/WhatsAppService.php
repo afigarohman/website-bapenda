@@ -39,7 +39,8 @@ class WhatsAppService
             return null;
         }
 
-        $token = config('services.fonnte.token');
+        $token = trim((string) config('services.fonnte.token'));
+        $endpoint = (string) config('services.fonnte.endpoint', 'https://api.fonnte.com/send');
         $statusKirim = 'simulasi';
         $responseApi = null;
 
@@ -54,32 +55,68 @@ class WhatsAppService
             $template = \App\Models\WaTemplate::getOrCreateDefault($templateKeyMap[$jenis]);
         }
 
+        $wp->no_wa = preg_replace('/[\s\-\+]/', '', (string) $wp->no_wa);
+        if (str_starts_with($wp->no_wa, '08')) {
+            $wp->no_wa = '628' . substr($wp->no_wa, 2);
+        }
+
+        if (empty($wp->no_wa)) {
+            return null;
+        }
+
         if (empty($token)) {
-            $statusKirim = 'simulasi';
-            $responseApi = 'FONNTE_TOKEN belum diisi (mode simulasi)';
+            $statusKirim = 'gagal';
+            $responseApi = 'FONNTE_TOKEN belum dikonfigurasi / kosong';
         } else {
-            try {
-                $payload = [
-                    'target' => $wp->no_wa,
-                    'message' => $pesan,
-                ];
-                if ($template && !empty($template->image_data)) {
-                    $payload['url'] = route('wa-template.media', $template->key);
-                }
-                $response = Http::withHeaders(['Authorization' => $token])
+            $send = function (array $payload) use ($token, $endpoint) {
+                return Http::asForm()
+                    ->withHeaders(['Authorization' => $token])
                     ->timeout(15)
                     ->when(app()->isLocal(), fn ($http) => $http->withoutVerifying())
-                    ->post('https://api.fonnte.com/send', $payload);
-                $body = $response->body();
+                    ->post($endpoint, $payload);
+            };
+
+            $payload = [
+                'target' => $wp->no_wa,
+                'message' => $pesan,
+            ];
+            if ($template && !empty($template->image_data)) {
+                $payload['url'] = route('wa-template.media', $template->key);
+            }
+
+            try {
+                $response = $send($payload);
                 $json = $response->json();
-                $success = $response->successful() && (isset($json['status']) ? $json['status'] === true : false);
+                $success = $response->successful() && (($json['status'] ?? false) === true);
+                if (!$success && isset($payload['url'])) {
+                    // retry text only
+                    unset($payload['url']);
+                    $response = $send($payload);
+                    $json = $response->json();
+                    $success = $response->successful() && (($json['status'] ?? false) === true);
+                    $responseApi = $response->body() . ' (fallback teks saja)';
+                } else {
+                    $responseApi = $response->body();
+                }
                 $statusKirim = $success ? 'berhasil' : 'gagal';
-                $responseApi = $body;
+                if (!$success && empty($responseApi)) {
+                    $responseApi = $response->body();
+                }
             } catch (\Throwable $e) {
                 $statusKirim = 'gagal';
                 $responseApi = $e->getMessage();
             }
         }
+
+        return NotifikasiLog::create([
+            'wajib_pajak_id' => $wp->id,
+            'masa_pajak_id' => $masaPajak?->id,
+            'jenis' => $jenis,
+            'nomor_tujuan' => $wp->no_wa,
+            'pesan' => $pesan,
+            'status_kirim' => $statusKirim,
+            'response_api' => $responseApi,
+        ]);
 
         return NotifikasiLog::create([
             'wajib_pajak_id' => $wp->id,

@@ -37,6 +37,7 @@ return [
 
     'fonnte' => [
         'token' => env('FONNTE_TOKEN'),
+        'endpoint' => env('FONNTE_ENDPOINT', 'https://api.fonnte.com/send'),
     ],
     'wa_link_override' => env('WA_LINK_OVERRIDE'),
 ];
