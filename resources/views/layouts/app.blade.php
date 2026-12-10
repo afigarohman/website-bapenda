@@ -26,6 +26,7 @@
                 <a href="{{ route('admin.wajib-pajak.index') }}" class="block px-3 py-2 rounded {{ request()->routeIs('admin.wajib-pajak.*') ? 'bg-indigo-600 text-white' : 'text-slate-200 hover:bg-slate-800' }}">Wajib Pajak</a>
                 <a href="{{ route('admin.hari-libur.index') }}" class="block px-3 py-2 rounded {{ request()->routeIs('admin.hari-libur.*') ? 'bg-indigo-600 text-white' : 'text-slate-200 hover:bg-slate-800' }}">Hari Libur</a>
                 <a href="{{ route('admin.notifikasi.index') }}" class="block px-3 py-2 rounded {{ request()->routeIs('admin.notifikasi.index') ? 'bg-indigo-600 text-white' : 'text-slate-200 hover:bg-slate-800' }}">Log Notifikasi</a>
+                <a href="{{ route('admin.wa-template.index') }}" class="block px-3 py-2 rounded {{ request()->routeIs('admin.wa-template.*') ? 'bg-indigo-600 text-white' : 'text-slate-200 hover:bg-slate-800' }}">Template WA</a>
             </nav>
             <div class="p-3 border-t border-slate-700 text-xs text-slate-400">
                 <div class="mb-2">{{ Auth::user()->name ?? '' }}</div>

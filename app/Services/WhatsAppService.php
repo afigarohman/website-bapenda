@@ -79,33 +79,60 @@ class WhatsAppService
 
     public function pesanPengingatBayar(MasaPajak $mp): string
     {
-        $mp->loadMissing('wajibPajak');
+        $template = \App\Models\WaTemplate::getOrCreateDefault('pengingat_bayar');
         $masa = $this->namaBulan($mp->bulan) . ' ' . $mp->tahun;
         $tanggal = $this->formatTanggal(Carbon::parse($mp->jadwal_bayar));
-        $link = url('/konfirmasi/' . $mp->token_bayar);
-        return "Yth. Pengelola {$mp->wajibPajak->nama_objek},\n\nKami mengingatkan bahwa batas pembayaran PBJT Makanan dan Minuman (PB1) masa pajak {$masa} jatuh pada {$tanggal}.\n\nJika sudah membayar, silakan konfirmasi dan unggah bukti pembayaran melalui tautan berikut:\n{$link}\n\nTerima kasih atas kepatuhan Anda.\nBapenda Kota Madiun";
+        $link = $this->linkKonfirmasi($mp->token_bayar);
+        $vars = [
+            '{nama_objek}' => $mp->wajibPajak->nama_objek,
+            '{masa_pajak}' => $masa,
+            '{tanggal_bayar}' => $tanggal,
+            '{link}' => $link,
+        ];
+        return strtr($template->content, $vars);
     }
 
     public function pesanPengingatLapor(MasaPajak $mp): string
     {
+        $template = \App\Models\WaTemplate::getOrCreateDefault('pengingat_lapor');
         $mp->loadMissing('wajibPajak');
         $masa = $this->namaBulan($mp->bulan) . ' ' . $mp->tahun;
         $tanggal = $this->formatTanggal(Carbon::parse($mp->jadwal_lapor));
-        $link = url('/konfirmasi/' . $mp->token_lapor);
-        return "Yth. Pengelola {$mp->wajibPajak->nama_objek},\n\nKami mengingatkan bahwa batas pelaporan SPTPD PBJT Makanan dan Minuman masa pajak {$masa} jatuh pada {$tanggal}.\n\nJika sudah melapor, silakan konfirmasi dan unggah bukti pelaporan melalui tautan berikut:\n{$link}\n\nTerima kasih atas kepatuhan Anda.\nBapenda Kota Madiun";
+        $link = $this->linkKonfirmasi($mp->token_lapor);
+        $vars = [
+            '{nama_objek}' => $mp->wajibPajak->nama_objek,
+            '{masa_pajak}' => $masa,
+            '{tanggal_lapor}' => $tanggal,
+            '{link}' => $link,
+        ];
+        return strtr($template->content, $vars);
     }
 
     public function pesanTerverifikasi(MasaPajak $mp, string $jenis): string
     {
+        $template = \App\Models\WaTemplate::getOrCreateDefault('terverifikasi');
         $mp->loadMissing('wajibPajak');
         $masa = $this->namaBulan($mp->bulan) . ' ' . $mp->tahun;
-        return "Yth. Pengelola {$mp->wajibPajak->nama_objek},\n\nBukti {$jenis} PBJT Makanan dan Minuman masa pajak {$masa} telah kami terima dan diverifikasi.\n\nTerima kasih.\nBapenda Kota Madiun";
+        $vars = [
+            '{nama_objek}' => $mp->wajibPajak->nama_objek,
+            '{masa_pajak}' => $masa,
+            '{jenis}' => $jenis,
+        ];
+        return strtr($template->content, $vars);
     }
 
     public function pesanDitolak(MasaPajak $mp, string $jenis, string $catatan, string $link): string
     {
+        $template = \App\Models\WaTemplate::getOrCreateDefault('ditolak');
         $mp->loadMissing('wajibPajak');
         $masa = $this->namaBulan($mp->bulan) . ' ' . $mp->tahun;
-        return "Yth. Pengelola {$mp->wajibPajak->nama_objek},\n\nBukti {$jenis} masa pajak {$masa} belum dapat kami terima.\nAlasan: {$catatan}\n\nMohon unggah ulang bukti yang sesuai melalui tautan berikut:\n{$link}\n\nBapenda Kota Madiun";
+        $vars = [
+            '{nama_objek}' => $mp->wajibPajak->nama_objek,
+            '{masa_pajak}' => $masa,
+            '{jenis}' => $jenis,
+            '{catatan}' => $catatan,
+            '{link}' => $link,
+        ];
+        return strtr($template->content, $vars);
     }
 }
