@@ -31,7 +31,8 @@
                             <div id="editor-{{ $t->id }}" data-wa-editor="{{ $t->id }}" data-initial-html="{{ e($t->content_html ?? '') }}" data-initial-text="{{ e($t->content) }}" class="bg-white min-h-[360px]"></div>
                             <div class="mt-3">
                                 <label class="block text-xs font-semibold text-[#6B3A4B]">Gambar Lampiran (opsional, max 2MB)</label>
-                                <input type="file" name="image" accept="image/*" class="text-sm">
+                                <input type="file" name="image" id="img-{{ $t->id }}" accept="image/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('img-{{ $t->id }}').click()" class="bg-[#F5E6EB] text-[#6B3A4B] px-4 py-2 rounded text-sm">Pilih Gambar Lampiran</button>
                                 @if ($t->image_data)
                                     <div class="mt-2"><img src="data:{{ $t->image_mime }};base64,{{ $t->image_data }}" class="h-20 rounded border"><label class="ml-2 text-xs"><input type="checkbox" name="remove_image" value="1"> Hapus Gambar</label></div>
                                 @endif

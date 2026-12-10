@@ -2,3 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 @import "quill/dist/quill.snow.css";
+
+.ql-toolbar.ql-snow {
+    border: 1px solid #EFE0E5;
+    background: #FAF0F3;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+.ql-toolbar.ql-snow svg,
+.ql-snow .ql-picker-label svg {
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+}
+.ql-container.ql-snow {
+    border: 1px solid #EFE0E5;
+    border-top: 0;
+    background: #FFFFFF;
+    border-bottom-left-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+    min-height: 360px;
+    font-size: 15px;
+}
+.ql-editor {
+    min-height: 360px;
+    padding: 16px 20px;
+    outline: none;
+}
